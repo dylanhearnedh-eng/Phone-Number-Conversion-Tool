@@ -1,0 +1,44 @@
+#Tool to convert letters to number for phone numbers e.g. '555buymore' becomes '555-289-6673'
+
+class TelephoneNumber: #creates a class that will contain the formula
+    def __init__(self, number):
+        self.number = number.upper()
+#makes all letters upper, dictionary doesn't need to include lower case letter
+    def translate(self): #keypad dictionary assigns letters to numbers
+        keypad = {
+            'A': '2', 'B': '2', 'C': '2',
+            'D': '3', 'E': '3', 'F': '3',
+            'G': '4', 'H': '4', 'I': '4',
+            'J': '5', 'K': '5', 'L': '5',
+            'M': '6', 'N': '6', 'O': '6',
+            'P': '7', 'Q': '7', 'R': '7', 'S': '7',
+            'T': '8', 'U': '8', 'V': '8',
+            'W': '9', 'X': '9', 'Y': '9', 'Z': '9'
+        } #excluded characters associated with number 1 because they would not be useful
+
+        translated = '' #when the input is translated to numbers it will fill in the brackets
+        for char in self.number: #creates loop
+            if char.isalpha(): #checks if character in the loop is a number or letter
+                translated += keypad[char]
+            else: #once checked converts the corresponding number
+                translated += char
+        #returns the completed phone number
+        return translated
+#With the class done we now need a number to translate
+number_input = input("Enter telephone number (XXX-XXX-XXXX): ")
+#This puts the input withing the class so it can be translated
+phone = TelephoneNumber(number_input)
+#here the phone number goes through the for look and is converted
+converted = phone.translate()
+
+# The program could be finished here using 'print(converted)' but we need to add restrictions
+# restrictions are used to make limit characters in the phone number
+
+if len(converted) == 10:
+    formatted = f"{converted[:3]}-{converted[3:6]}-{converted[6:]}"
+    original = f"{number_input[:3]}-{number_input[3:6]}-{number_input[6:]}" #this adjusts the layout of the final number
+    print("Original Input:", original) #print original to check that everything worked correctly
+    print("Translated number:", formatted)
+else:
+    print("Invalid phone number.")
+#program doesn't work if the phone number is too long or too short
